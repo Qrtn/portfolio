@@ -48,10 +48,10 @@ const IndexPage = () => (
     <SEO title="Home" />
     <header>
       <StaticImage
-        src="../../photos/me/010 hong kong.jpg"
-        alt="Jeffrey in Sai Wan, HK"
-        title="Sai Wan, Hong Kong"
-        width={700}
+        src="../../photos/me/035 san francisco.jpg"
+        alt="Jeffrey in San Francisco"
+        title="San Francisco, CA"
+        width={400}
       />
       <h2>Jeffrey Tang</h2>
     </header>
@@ -61,7 +61,7 @@ const IndexPage = () => (
         Francisco. We build AI products for governments and large enterprises.
       </p>
       <p>
-        We're hiring fast since we have too many products to ship.{' '}
+        We&apos;re hiring fast since we have too many products to ship.{' '}
         <AnchorWithoutIcon href="mailto:me@jeffreytang.com">
           Come join us!
         </AnchorWithoutIcon>

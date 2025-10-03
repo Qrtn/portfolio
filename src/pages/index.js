@@ -24,6 +24,12 @@ const Links = styled.ul`
   }
 `
 
+const AnchorWithoutIcon = styled.a`
+  &::before {
+    content: none !important;
+  }
+`
+
 /*
 const FallingFruit = () => (
   <img
@@ -44,21 +50,24 @@ const IndexPage = () => (
       <StaticImage
         src="../../photos/me/010 hong kong.jpg"
         alt="Jeffrey in Sai Wan, HK"
-        title="Many say it's the most Instagrammable spot in Hong Kong."
+        title="Sai Wan, Hong Kong"
         width={700}
       />
       <h2>Jeffrey Tang</h2>
     </header>
     <main>
       <p>
-        Currently building at <a href="https://golassie.com">Lassie</a> in San
-        Francisco. We help independent doctors take control of their finances.{' '}
-        <a href="https://jobs.ashbyhq.com/lassie/9b8258f2-996e-414d-b7c5-01109d227fb6">
-          Come join us!
-        </a>
+        Currently an engineer at <a href="https://brain.co">Brain Co.</a> in San
+        Francisco. We build AI products for governments and large enterprises.
       </p>
       <p>
-        Previously worked in fintech and finance, studied computer science at
+        We're hiring fast since we have too many products to ship.{' '}
+        <AnchorWithoutIcon href="mailto:me@jeffreytang.com">
+          Come join us!
+        </AnchorWithoutIcon>
+      </p>
+      <p>
+        Previously worked at various tech startups (fintech, healthcare, politics) and in finance, studied computer science at
         UIUC, and built open-source software for non-profits.
       </p>
     </main>
@@ -80,7 +89,7 @@ const IndexPage = () => (
         </li>
         <li>
           <Link to="/photos">
-            <i>Photos</i>
+            Photos
           </Link>
         </li>
       </Links>

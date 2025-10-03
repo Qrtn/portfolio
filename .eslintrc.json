@@ -1,9 +1,23 @@
 {
-  "extends": [
-    "plugin:@hack4impact-uiuc/base",
-    "plugin:@hack4impact-uiuc/react"
-  ],
-  "plugins": ["simple-import-sort", "@hack4impact-uiuc"],
+  "parser": "@babel/eslint-parser",
+  "parserOptions": {
+    "requireConfigFile": false,
+    "babelOptions": {
+      "presets": ["@babel/preset-react"]
+    }
+  },
+  "plugins": ["react", "simple-import-sort", "import"],
+  "extends": ["eslint:recommended", "plugin:react/recommended"],
+  "env": {
+    "browser": true,
+    "node": true,
+    "es6": true
+  },
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  },
   "rules": {
     "eqeqeq": [
       "error",
@@ -23,8 +37,8 @@
       }
     ],
     "dot-notation": "error",
-    "@hack4impact-uiuc/no-null-ternary": "off",
     "react/react-in-jsx-scope": "off",
+    "react/prop-types": "off",
     "react/jsx-filename-extension": [
       1,
       { "extensions": [".js", ".jsx", ".ts", ".tsx"] }

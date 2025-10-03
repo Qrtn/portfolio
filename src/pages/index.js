@@ -49,8 +49,7 @@ const IndexPage = () => (
     <header>
       <StaticImage
         src="../../photos/me/035 san francisco.jpg"
-        alt="Jeffrey in San Francisco"
-        title="San Francisco, CA"
+        alt="On the San Francisco Bay"
         width={400}
       />
       <h2>Jeffrey Tang</h2>

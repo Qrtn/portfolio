@@ -66,7 +66,7 @@ const IndexPage = () => (
         </AnchorWithoutIcon>
       </p>
       <p>
-        Previously worked at various tech startups (fintech, healthcare, politics) and in finance, studied computer science at
+        Previously worked at various startups (fintech, healthcare, civic tech) and in finance, studied computer science at
         UIUC, and built open-source software for non-profits.
       </p>
     </main>

@@ -7,7 +7,6 @@ import styled from 'styled-components'
 
 import { FontStyle } from '../components/Font'
 import SEO from '../components/SEO'
-// import FallingFruitLogo from '../images/falling_fruit_logo.png'
 
 const Links = styled.ul`
   margin: 0;
@@ -29,18 +28,6 @@ const AnchorWithoutIcon = styled.a`
     content: none !important;
   }
 `
-
-/*
-const FallingFruit = () => (
-  <img
-    height={20}
-    width={20}
-    src={FallingFruitLogo}
-    alt="Falling Fruit logo"
-    style={{ marginLeft: 2, verticalAlign: -3 }}
-  />
-)
-*/
 
 const IndexPage = () => (
   <>

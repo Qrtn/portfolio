@@ -35,8 +35,8 @@ const IndexPage = () => (
     <SEO title="Home" />
     <header>
       <StaticImage
-        src="../../photos/me/035 san francisco.jpg"
-        alt="On the San Francisco Bay"
+        src="../images/jeffrey-on-the-bay.jpg"
+        alt="Jeffrey Tang on a boat on San Francisco Bay"
         width={400}
       />
       <h2>Jeffrey Tang</h2>

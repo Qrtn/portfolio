@@ -38,6 +38,7 @@ const IndexPage = () => (
         src="../images/jeffrey-on-the-bay.jpg"
         alt="Jeffrey Tang on a boat on San Francisco Bay"
         width={400}
+        outputPixelDensities={[0.5, 1, 2, 3, 9.37]}
       />
       <h2>Jeffrey Tang</h2>
     </header>

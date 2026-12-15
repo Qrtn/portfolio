@@ -1,0 +1,92 @@
+---
+import { getImage } from 'astro:assets'
+import portrait from '../images/jeffrey-on-the-bay.jpg'
+import Layout from '../components/Layout.astro'
+
+const sizes = '(max-width: 420px) calc(100vw - 20px), 400px'
+const responsive = await getImage({
+  src: portrait,
+  widths: [400, 800, 1200, 1600],
+  width: 800,
+  format: 'webp',
+  quality: 92,
+  sizes,
+})
+---
+
+<Layout>
+  <header>
+    <picture>
+      <source
+        type="image/webp"
+        srcset={responsive.srcSet.attribute}
+        sizes={sizes}
+      />
+      <img
+        src={portrait.src}
+        width="400"
+        height="500"
+        alt="Jeffrey Tang on a boat on San Francisco Bay"
+        fetchpriority="high"
+      />
+    </picture>
+    <h2>Jeffrey Tang</h2>
+  </header>
+  <main>
+    <p>
+      Currently an engineer at <a href="https://brain.co">Brain Co.</a> in San
+      Francisco. We build AI products for governments and large enterprises.
+    </p>
+    <p>
+      We're hiring fast since we have too many products to ship.{' '}
+      <a href="mailto:me@jeffreytang.com">Come join us!</a>
+    </p>
+    <p>
+      Previously worked at various startups (fintech, healthcare, civic tech)
+      and in finance, studied computer science at UIUC, and built open-source
+      software for non-profits.
+    </p>
+  </main>
+  <footer>
+    <ul>
+      <li>
+        <a href="/Jeffrey_Tang_Resume.pdf">Resume</a>
+      </li>
+      <li>
+        <a href="https://github.com/Qrtn">GitHub</a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/jeffrey-tang/">LinkedIn</a>
+      </li>
+      <li>
+        <a href="mailto:me@jeffreytang.com" title="Feel free to reach out!">
+          Email
+        </a>
+      </li>
+      <li>
+        <a href="/photos">Photos</a>
+      </li>
+    </ul>
+  </footer>
+</Layout>
+<style>
+  img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: top;
+  }
+  footer {
+    margin-top: 0;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a::before {
+    content: none !important;
+  }
+</style>

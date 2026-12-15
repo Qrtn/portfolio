@@ -1,3 +1,10 @@
 {
-  "trailingSlash": false
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/photos", "destination": "/photos/people", "permanent": false },
+    { "source": "/pizza", "destination": "/photos/pizza", "permanent": true }
+  ]
 }

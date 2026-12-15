@@ -1,0 +1,46 @@
+---
+import 'water.css/out/light.css'
+import '@fontsource/pt-serif/latin-400.css'
+import '@fontsource/pt-serif/latin-700.css'
+interface Props {
+  title?: string
+}
+const { title } = Astro.props
+const description =
+  'Jeffrey Tang, an engineer in San Francisco. Photography and contact information.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? title + ' | Jeffrey Tang' : 'Jeffrey Tang'}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? 'Jeffrey Tang'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+<style is:global>
+  body {
+    font-family: 'PT Serif', Georgia, 'Times New Roman', Times, serif;
+    color: #1c2127;
+    background-color: #f3f4f6;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #1c2127;
+  }
+</style>

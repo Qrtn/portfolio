@@ -1,0 +1,175 @@
+---
+import type { ImageMetadata, InferGetStaticPropsType } from 'astro'
+import { Image, getImage } from 'astro:assets'
+import albums from '../../../photos/albums.json'
+import Layout from '../../components/Layout.astro'
+import Lightbox from '../../components/Lightbox.astro'
+
+export function getStaticPaths() {
+  return albums.map((album) => ({
+    params: { album: album.directory },
+    props: { album },
+  }))
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+const { album } = Astro.props
+const files = import.meta.glob<ImageMetadata>(
+  ['/photos/*/*.{jpg,JPG,jpeg,png}', '!/photos/tfn/**'],
+  { eager: true, import: 'default' },
+)
+const sections = await Promise.all(
+  (album.sections ?? [{ name: '', directory: album.directory }]).map(
+    async (section) => {
+      const photos = Object.keys(files)
+        .filter((key) => key.startsWith('/photos/' + section.directory + '/'))
+        .sort()
+      if (!photos.length) throw new Error('Empty album: ' + section.directory)
+      const images = await Promise.all(
+        photos.map(async (key) => {
+          const src = files[key]
+          const full = await getImage({
+            src,
+            width: Math.min(2400, src.width),
+            format: 'webp',
+            quality: 91,
+          })
+          return { src, full }
+        }),
+      )
+      return { name: section.name, images }
+    },
+  ),
+)
+---
+
+<Layout title={album.name}>
+  <div class="layout">
+    <nav>
+      <a href="/">Home</a>
+      <h2>Photography</h2>
+      <ul>
+        {albums
+          .filter((item) => !item.hidden || item.directory === album.directory)
+          .map((item) => (
+            <li>
+              <a
+                href={'/photos/' + item.directory}
+                aria-current={
+                  item.directory === album.directory ? 'page' : undefined
+                }
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </nav>
+    <main>
+      {sections.map((section) => (
+        <>
+          {section.name && <h3>{section.name}</h3>}
+          <div class="gallery">
+            {section.images.map(({ src, full }, index) => (
+              <a
+                href={full.src}
+                aria-label={
+                  'Open ' +
+                  (section.name || album.name) +
+                  ' photo ' +
+                  (index + 1)
+                }
+              >
+                <Image
+                  src={src}
+                  alt=""
+                  widths={[400, 650, 1000]}
+                  width={Math.min(src.width, 1000)}
+                  sizes="(max-width: 500px) 95vw, (max-width: 800px) 48vw, (max-width: 1800px) 33vw, 25vw"
+                  format="webp"
+                  quality={86}
+                />
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+    </main>
+  </div>
+  <Lightbox />
+</Layout>
+<style>
+  :global(body) {
+    margin: 0;
+    max-width: none;
+    padding: 0;
+  }
+  .layout {
+    margin: 20px;
+    --gutter: 10px;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: inline-block;
+    margin: 0 20px 10px 0;
+    height: 1.5em;
+  }
+  [aria-current] {
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .gallery a {
+    display: block;
+    margin-bottom: var(--gutter);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (min-width: 501px) {
+    .gallery {
+      --columns: 2;
+    }
+  }
+  @media (min-width: 801px) {
+    .gallery {
+      --columns: 3;
+    }
+  }
+  @media (min-width: 1301px) {
+    .layout {
+      margin: 30px;
+      --gutter: 20px;
+    }
+    nav {
+      position: fixed;
+      width: 250px;
+    }
+    main {
+      margin-left: 275px;
+      display: flow-root;
+    }
+    li {
+      display: block;
+      height: auto;
+      margin-right: 0;
+    }
+    h3 {
+      font-size: 1.5em;
+      margin-block: 0.83em;
+    }
+  }
+  @media (min-width: 1801px) {
+    .gallery {
+      --columns: 4;
+    }
+  }
+</style>
